@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from 'react'
+import './App.css'
+import Form from './conponents/Form'
+import "../node_modules/bootstrap/dist/css/bootstrap.min.css"
+import Card from './conponents/Card'
+import { api, myApiKey } from './api/weather'
 
-function App() {
+const App = () => {
+
+const [country , setCountry] = useState("London")
+
+const [dataone , setData] = useState({});
+
+ const dataFromDataBase = async() => {
+  try{
+  const dataBaseData = await api.get(`/data/2.5/weather?q=${country}&appid=${myApiKey}`);
+  setData(dataBaseData);
+  }catch{
+    console.log("error")
+  }
+
+ } 
+
+ useEffect(()=>{
+  dataFromDataBase()
+ } , [])
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className='d-flex vh-100 justify-content-center align-items-center bg-white'>
+      
+         <div className='shadow-lg p-4 mb-5 bg-white rounded-3'>
+                 <Form/>
+         <Card dataone={dataone}/>
+         </div>
+     
     </div>
-  );
+  )
 }
 
-export default App;
+export default App

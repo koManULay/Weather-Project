@@ -1,0 +1,8 @@
+api = https://api.openweathermap.org/data/2.5/weather?q=yangon&appid=642659e86da085dc6990a499025b4c59
+
+
+
+
+
+
+https://api.openweathermap.org/data/2.5/weather?yangon&642659e86da085dc6990a499025b4c59
